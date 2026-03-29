@@ -14,14 +14,15 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "Sift liya ay message w ghadi njawbek."
     )
 
-
 async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_message = update.message.text
 
-    reply = f"نتا كتبتي: {user_message}"
+    if "salam" in user_message:
+        reply = "وعليكم السلام خويا 😎"
+    else:
+        reply = f"نتا كتبتي: {user_message}"
 
     await update.message.reply_text(reply)
-
 
 def main():
     app = ApplicationBuilder().token(TOKEN).build()
